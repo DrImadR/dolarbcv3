@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora del Dólar BCV 🇻🇪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --background-color: #ecf0f1;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            --conversion-color: #e74c3c; /* Color para los resultados de conversión */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-size: 1em;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .input-group input {
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .input-group button {
+            padding: 12px;
+            font-size: 1.1em;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .input-group button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #ecf0f1;
+            margin: 30px 0;
+        }
+
+        .result-section {
+            margin-bottom: 25px;
+        }
+
+        .result-section h2 {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .result {
+            font-size: 2.5em;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .conversion-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .conversion {
+            font-size: 1.2em;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .conversion-value {
+            font-size: 1.5em; /* Tamaño más grande para el número */
+            font-weight: 800; /* Negrita extra */
+            color: var(--conversion-color); /* Nuevo color */
+            margin-right: 5px; /* Espacio antes de la moneda */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora del Dólar BCV</h1>
+        <p class="subtitle">Introduce el valor actual para calcular las conversiones.</p>
+        
+        <div class="input-group">
+            <input type="number" id="dolar-input" placeholder="Valor del dólar (VES)" step="0.01">
+            <button onclick="performConversions()">Calcular</button>
+        </div>
+        
+        <hr>
+
+        <div class="result-section">
+            <h2>Valor Introducido</h2>
+            <p class="result" id="dolar-bcv-value">0.00 VES</p>
+        </div>
+        
+        <hr>
+
+        <h2>Conversiones Rápidas</h2>
+        <div class="conversion-section">
+            <p class="conversion" id="conversion-20">20 USD = <span class="conversion-value">0</span> Bs.</p>
+            <p class="conversion" id="conversion-30">30 USD = <span class="conversion-value">0</span> Bs.</p>
+            <p class="conversion" id="conversion-40">40 USD = <span class="conversion-value">0</span> Bs.</p>
+        </div>
+    </div>
+
+    <script>
+        function performConversions() {
+            const inputElement = document.getElementById('dolar-input');
+            const dolarBCV = parseFloat(inputElement.value);
+
+            if (isNaN(dolarBCV) || dolarBCV <= 0) {
+                alert('Por favor, introduce un valor numérico válido y mayor que cero.');
+                return;
+            }
+            
+            document.getElementById('dolar-bcv-value').textContent = `${dolarBCV.toFixed(2)} VES`;
+
+            // Realiza las conversiones y actualiza solo el número dentro del <span>
+            document.getElementById('conversion-20').querySelector('.conversion-value').textContent = Math.round(20 * dolarBCV);
+            document.getElementById('conversion-30').querySelector('.conversion-value').textContent = Math.round(30 * dolarBCV);
+            document.getElementById('conversion-40').querySelector('.conversion-value').textContent = Math.round(40 * dolarBCV);
+        }
+    </script>
+</body>
+</html>
